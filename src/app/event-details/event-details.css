@@ -1,3 +1,4 @@
+
 :host {
   display: block;
   max-width: 720px;
@@ -16,7 +17,6 @@
   object-fit: cover;
   background: linear-gradient(135deg, #dce8f0, #becfda);
 }
-
 .content,
 .empty-state {
   padding: 28px 32px 34px;

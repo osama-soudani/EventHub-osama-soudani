@@ -4,26 +4,33 @@
     <p class="eyebrow">Détails</p>
     <h1>{{ event.title }}</h1>
     <p class="description">{{ event.description }}</p>
-
-    <ul class="meta">
-      <li><span aria-hidden="true">📅</span> {{ event.date }}</li>
-      <li><span aria-hidden="true">📍</span> {{ event.place }}</li>
-      <li><span aria-hidden="true">🏷️</span> {{ event.category }}</li>
-      <li>
-        <span aria-hidden="true">🎟️</span>
-        @if (event.price === 0) {
-          Gratuit
-        } @else {
-          {{ event.price }} €
-        }
-      </li>
-    </ul>
-
-    <a class="btn-back" routerLink="/event">← Retour aux événements</a>
-  </div>
-} @else {
+    
+        <ul class="meta">
+          <li><span aria-hidden="true">📅</span> {{ event.date }}</li>
+          <li><span aria-hidden="true">📍</span> {{ event.place }}</li>
+          <li><span aria-hidden="true">🏷️</span> {{ event.category }}</li>
+          <li>
+            <span aria-hidden="true">🎟️</span>
+            @if (event.price === 0) {
+              Gratuit
+            } @else {
+              {{ event.price }} €
+            }
+          </li>
+        </ul>
+    
+        <a class="btn-back" routerLink="/event">← Retour aux événements</a>
+      </div>
+  } @else {
   <div class="empty-state">
     <p class="message">L'événement demandé n'a pas été trouvé.</p>
     <a class="btn-back" routerLink="/event">← Retour aux événements</a>
   </div>
 }
+
+
+
+
+
+
+
