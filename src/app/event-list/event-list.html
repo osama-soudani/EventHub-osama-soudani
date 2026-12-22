@@ -1,0 +1,37 @@
+<section class="list-header">
+  <div>
+    <h2>Nos événements</h2>
+    <p>Parcourez la liste, filtrez par catégorie et gardez vos favoris à portée de main.</p>
+  </div>
+
+  <div class="filter">
+    <label for="category-filter">Filtrer par catégorie</label>
+    <select
+      id="category-filter"
+      #categorySelect
+      (change)="filterByCategory(categorySelect.value)"
+    >
+      <option value="">Toutes les catégories</option>
+      @for (category of categories(); track category) {
+        <option value="{{ category }}">{{ category }}</option>
+      }
+    </select>
+  </div>
+</section>
+
+<p class="count" aria-live="polite">
+  {{ events().length }} événement{{ events().length > 1 ? 's' : '' }}
+</p>
+
+<div class="grid">
+  @for (event of events(); track event.id) {
+    <app-event-card
+      [event]="event"
+      [isFavorite]="favoriteEvents().includes(event.id)"
+      (favoriteToggled)="toggleFavorite($event)"
+    ></app-event-card>
+  }
+  @empty {
+    <p class="empty">Aucun événement disponible pour cette catégorie.</p>
+  }
+</div>

@@ -1,59 +1,105 @@
-# EventHubOsamaSoudani
+# EventHub
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.33.
+A small, simple and user-friendly Angular app to browse events, filter them by
+category, view event details, and mark your favourites.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Event list** — browse all events as cards with photo, category, date, place and price
+- **Category filter** — filter events by *Atelier*, *conférences*, *rencontres*, *cours* or *compétitions*
+- **Favourites** — mark/unmark events with the ♥ button; favourited events are highlighted
+- **Event details** — full information (photo, description, date, place, category, price) per event
+- **About page** — a short presentation of EventHub
+- **Responsive design** — adapted for phones, tablets and desktop (see below)
 
-```bash
-ng serve
-```
+## Screenshots
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Desktop — event list:
 
-## Code scaffolding
+![EventHub desktop — event list](docs/screenshots/desktop-events.png)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Phone — event list (390px):
 
-```bash
-ng generate component component-name
-```
+![EventHub phone — event list](docs/screenshots/phone-events.png)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Tech stack
 
-```bash
-ng generate --help
-```
+- Angular 21 (standalone components, signals, new control flow)
+- TypeScript
+- Tailwind CSS v4 (via PostCSS)
 
-## Building
+## Getting started
 
-To build the project run:
+### Prerequisites
 
-```bash
-ng build
-```
+- Node.js 20+ and npm
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Install & run
 
 ```bash
-ng test
+npm install
+npm start
 ```
 
-## Running end-to-end tests
+Then open <http://localhost:4200/> in your browser (the app redirects `/` to `/event`).
 
-For end-to-end (e2e) testing, run:
+> **Windows / PowerShell:** if `npm` is blocked by the execution policy, use `npm.cmd` instead (e.g. `npm.cmd run start`).
+
+### Build
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Build artifacts are generated in the `dist/` directory.
 
-## Additional Resources
+### Test
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+npm test
+```
+
+## Routes
+
+| Path        | Page                                                             |
+| ----------- | ---------------------------------------------------------------- |
+| `/event`    | Event list with category filter and favourites                   |
+| `/event/:id`| Event details (photo, description, date, place, category, price) |
+| `/about`    | About / presentation page                                      |
+| `**`        | 404 “Page introuvable”                                           |
+
+## Responsive design
+
+- **Phone (≤ 600 px):** single-column cards, stacked header, full-width filter
+  and buttons (≥ 48 px touch targets)
+- **Tablet (601–900 px):** two-column card grid
+- **Desktop (> 900 px):** multi-column grid, centred layout max-width 1120 px
+
+## Project structure
+
+```
+src/
+  app/
+    header/          sticky navigation bar (Événements / À propos)
+    event-list/      event data, category filter, favourites state
+    event-card/      single event card (details link + favourite toggle)
+    event-details/   detail page for one event
+    presentation/    about page
+    not-found/       404 page
+    app.routes.ts    route definitions
+  styles.css         global styles
+public/
+  assets/            event photos (typescript, javascript, angular, react, vue, svelte)
+```
+
+## Notes
+
+- Event data is currently hard-coded in `event-list.ts` / `event-details.ts`
+  (no backend). Event photos live in `public/assets/` and are served from
+  `/assets/...`.
+- Free events (price `0`) are displayed as “Gratuit”.
+
+## Additional resources
+
+- [Angular documentation](https://angular.dev/)
+- [Angular CLI](https://angular.dev/tools/cli)

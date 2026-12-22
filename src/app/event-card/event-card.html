@@ -1,0 +1,51 @@
+<div class="card-image">
+  <img [src]="event().imageUrl" [alt]="event().title" width="900" height="600" loading="lazy" decoding="async">
+  <span class="category-chip">{{ event().category }}</span>
+</div>
+
+<div class="card-body">
+  <h3>{{ event().title | uppercase }}</h3>
+  <p class="description">{{ event().description }}</p>
+
+  <ul class="meta">
+    <li>
+      <span class="meta-icon" aria-hidden="true">📅</span>
+      <span>{{ event().date | date }}</span>
+    </li>
+    <li>
+      <span class="meta-icon" aria-hidden="true">📍</span>
+      <span>{{ event().place }}</span>
+    </li>
+  </ul>
+
+  <div class="card-footer">
+    <p class="price">
+      @if (event().price === 0) {
+        <span class="free">Gratuit</span>
+      } @else {
+        {{ event().price | currency:'EUR':'symbol' }}
+      }
+    </p>
+
+    @if (isFavorite()) {
+      <p class="favorite-status">★ Dans vos favoris</p>
+    }
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn-primary" [routerLink]="['/event', event().id]">
+      Voir les détails
+    </button>
+    <button
+      type="button"
+      class="btn-favorite"
+      [class.is-favorite]="isFavorite()"
+      [attr.aria-pressed]="isFavorite()"
+      [attr.aria-label]="isFavorite() ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+      [title]="isFavorite() ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+      (click)="toggleFavorite()"
+    >
+      <span aria-hidden="true">{{ isFavorite() ? '♥' : '♡' }}</span> Favori
+    </button>
+  </div>
+</div>
